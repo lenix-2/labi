@@ -19,20 +19,24 @@ class building{
         ~building() {
             cout<<"destructor called"<<endl;
         }
-    void input_square() {
+    virtual void input() {
         cout<<"enter square: ";
         cin>>square;
     }
-    void output_square() {
+    virtual void output() {
         cout<<"square: "<<square<<endl;
     }
+    virtual void printInfo() const{
+        cout<<"info about building: "<<square<<endl;
+    }   
+    int getSquare() const { return square; }   
 };
 
 class residential_building: public building{
     private: 
-        int rooms;
-        int windows;
+        int rooms; 
     public:
+        int windows;
         residential_building() {
             rooms = 0;
             cout<<"residential constructor called"<<endl;
@@ -43,45 +47,50 @@ class residential_building: public building{
         ~residential_building() {
             cout<<"residential destructor called"<<endl;
         }
-    void input_rooms() {
+    void input() {
         cout<<"enter number of rooms: ";
         cin>>rooms;
     }
-    void output_rooms() {
+    void output() {
         cout<<"number of rooms: "<<rooms<<endl;
     }
-    int cout_items(){
-        cout<<"cout object: "<<rooms+windows;
-        return rooms+windows;
-    }
+    void printInfo() const{
+        cout<<"info about building: "<<rooms<<endl;
+    }   
+    int getRooms() const { return rooms; }
 };
 
 class home: public residential_building{
     private:
         int people;
-        int pets;
+        
     public:
+        int pets;
+        home() {
+            cout<<"home non constructor"<<endl;
+        }
         home() {
             people = 0;
             cout<<"home constructor called"<<endl;
         }
-        home() {
-            cout<<"home non constructor"<<endl;
-        }
         ~home() {
             cout<<"home destructor called"<<endl;
         }
-    void input_people() {
+    void input() {
         cout<<"enter cout of people: ";
         cin>>people;
     }
-    void output_people() {
+    void output() {
         cout<<"count of people: "<<people<<endl;
     }
     int cout_items(){
         cout<<"cout residents: "<<people+pets;
         return people+pets;
     }
+    void printInfo() const{
+        cout<<"info about building: "<<people<<endl;
+    }   
+    int getPeople() const { return people; }
 };
 
 int main() {
